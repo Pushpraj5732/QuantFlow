@@ -1,0 +1,28 @@
+* { box-sizing: border-box }
+body { margin: auto; max-width: 1120px; padding: 0 4% 50px; background: #10151f; color: #eef3fb; font: 16px/1.5 system-ui }
+header, .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap }
+header { padding: 20px 0; border-bottom: 1px solid #303c50; font-size: 20px }
+header span, .up { color: #63e3be }
+header small { letter-spacing: 2px; font-size: 11px }
+small, p, details, th { color: #aabbd0 }
+p, details { font-size: 14px }
+.bar { margin: 32px 0 18px }
+h1, h2, #source { margin: 0 }
+h1 { font-size: clamp(26px, 5vw, 38px); letter-spacing: -1px }
+h2 { font-size: 20px }
+button, .wrap { background: #192231; color: inherit; border: 1px solid #34445d; border-radius: 12px }
+button { cursor: pointer; padding: 10px 15px; font: inherit }
+button:hover, button[aria-pressed=true] { border-color: #63e3be; background: #20333e }
+#import { background: #63e3be; color: #102231; font-weight: 650 }
+#cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)) }
+#cards button { text-align: left; padding: 18px; overflow-wrap: anywhere }
+#cards strong { display: block; font-size: 28px; margin: 6px 0 }
+.down, #error { color: #ff9296 }
+.wrap, pre { overflow: auto }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums }
+th, td { text-align: right; padding: 11px 18px; white-space: nowrap }
+th { font-size: 13px }
+td { border-top: 1px solid #303c50 }
+tr > :nth-child(-n+2) { text-align: left }
+tbody tr:hover { background: #202d40 }
+summary { cursor: pointer }
