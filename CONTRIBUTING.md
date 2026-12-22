@@ -4,6 +4,14 @@ Choose an open issue and comment with the change you plan to make. Small feature
 
 ## First pull request
 
+GitHub Actions checks JavaScript syntax and runs the scanner tests on pull requests targeting main and on pushes to main. You can run the same checks locally with Node.js 24 without installing any packages.
+
+```sh
+node --check scanner.js
+node --check app.js
+node --test scanner.test.js
+```
+
 1. Fork [QuantFlow](https://github.com/Pushpraj5732/QuantFlow) on your own GitHub account. Clone your fork and create a branch.
 
    ```sh
