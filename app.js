@@ -4,9 +4,15 @@ const get = id => document.getElementById(id)
 const direction = value => value > 0 ? 'up' : value < 0 ? 'down' : ''
 const pct = value => (value > 0 ? '+' : '') + value.toFixed(2) + '%'
 let stocks = []
+let activeSector
+const minimum = get('minimum')
 
 function show(sector) {
-  const filtered = stocks.filter(stock => !sector || sector === stock.sector)
+  activeSector = sector
+  const valid = minimum.validity.valid
+  const filtered = valid ? filterStocks(stocks, sector, minimum.valueAsNumber) : []
+  get('feedback').textContent = !valid ? 'Enter a minimum RVOL of zero or more.'
+    : filtered.length ? '' : 'No matches. Lower the minimum RVOL or choose Show all.'
   get('title').textContent = (sector || 'All stocks') + ' · ' + filtered.length
   for (const card of get('cards').children) {
     card.setAttribute('aria-pressed', String(card.dataset.sector === sector))
@@ -27,6 +33,7 @@ function show(sector) {
 
 function loadSnapshot(text, label) {
   stocks = parseSnapshot(text)
+  minimum.value = '0'
   get('error').textContent = ''
   get('source').textContent = label + ' · ' + stocks.length + ' stocks'
   get('cards').replaceChildren()
@@ -58,6 +65,10 @@ get('file').onchange = async event => {
   }
 }
 get('import').onclick = () => get('file').click()
-get('all').onclick = () => show()
+minimum.oninput = () => show(activeSector)
+get('all').onclick = () => {
+  minimum.value = '0'
+  show()
+}
 get('reset').onclick = () => loadSnapshot(demo, 'Demo · fictional data')
 get('reset').click()
