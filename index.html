@@ -20,8 +20,10 @@
     <div id="cards" aria-label="Sector rankings"></div>
     <div class="bar">
       <h2 id="title">All stocks</h2>
+      <label>Minimum RVOL (×) <input id="minimum" type="number" min="0" step="any" value="0" required></label>
       <button id="all">Show all</button>
     </div>
+    <p id="feedback" role="status"></p>
     <div class="wrap">
       <table>
         <thead><tr><th>Symbol</th><th>Sector</th><th>Price</th><th>Change</th><th>RVOL</th></tr></thead>

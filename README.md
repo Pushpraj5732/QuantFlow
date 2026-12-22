@@ -6,6 +6,8 @@ Compare sectors, find advancing stocks and check relative volume in a local mark
 
 [Download the project](https://github.com/Pushpraj5732/QuantFlow/archive/refs/heads/main.zip), extract it and open **index.html**. The demo contains 12 fictional stocks across four sectors. Choose a sector card to see its stocks, then select **Show all** to compare the full list.
 
+Set **Minimum RVOL** to 2 to see stocks trading at least twice their typical volume. This works with the sector selection. Sector cards always reflect the full snapshot. **Show all** and successful imports reset both filters.
+
 ## Import your data
 
 Select **Import CSV** and choose a UTF-8 file up to 1 MB with this exact header.

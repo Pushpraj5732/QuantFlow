@@ -26,3 +26,5 @@ td { border-top: 1px solid #303c50 }
 tr > :nth-child(-n+2) { text-align: left }
 tbody tr:hover { background: #202d40 }
 summary { cursor: pointer }
+#minimum { width: 6em; padding: 9px; font: inherit; color: inherit; background: #192231; border: 1px solid #647892; border-radius: 8px }
+#minimum:invalid { border-color: #ff9296 }

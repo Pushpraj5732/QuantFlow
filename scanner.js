@@ -50,4 +50,9 @@ function rankSectors(stocks) {
   return [...groups.values()].sort((a, b) => b.change - a.change || a.sector.localeCompare(b.sector))
 }
 
-if (typeof module !== 'undefined') module.exports = { parseSnapshot, rankSectors, demo, header }
+function filterStocks(stocks, sector, minimum) {
+  if (!Number.isFinite(minimum) || minimum < 0) throw RangeError('Enter a nonnegative RVOL.')
+  return stocks.filter(stock => (!sector || stock.sector === sector) && stock.rvol >= minimum)
+}
+
+if (typeof module !== 'undefined') module.exports = { parseSnapshot, rankSectors, filterStocks, demo, header }
